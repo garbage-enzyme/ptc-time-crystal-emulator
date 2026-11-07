@@ -48,6 +48,26 @@ from .drude_slab_mod import (
     project_sidebands,
     time_domain_slab,
 )
+from .drude_slab_pulse import (
+    PULSE_NOTE,
+    control_volume_energy,
+    gaussian_ft,
+    gaussian_modulation,
+    half_node_flux,
+    half_offset_grid,
+    incident_gaussian_spectrum,
+    material_rates,
+    modulation_harmonics,
+    numerical_wavenumber,
+    periodized_energy,
+    pulse_k2,
+    pulse_slab_operator,
+    pulse_slab_operator_appendix_d,
+    residual_sheet_polarization,
+    spectrum_from_samples,
+    time_domain_pulse_slab,
+    trapezoid_weights,
+)
 from .drude_maxwell import (
     augmented_rhs,
     direct_time_growth,
@@ -62,7 +82,7 @@ from .drude_maxwell import (
     static_matrix,
 )
 
-__version__ = "0.7.1"
+__version__ = "0.8.0"
 
 __all__ = [
     "MODULATION_FORM",
@@ -109,5 +129,23 @@ __all__ = [
     "modulated_slab_channels",
     "project_sidebands",
     "time_domain_slab",
+    "PULSE_NOTE",
+    "control_volume_energy",
+    "gaussian_ft",
+    "gaussian_modulation",
+    "half_node_flux",
+    "half_offset_grid",
+    "incident_gaussian_spectrum",
+    "material_rates",
+    "modulation_harmonics",
+    "numerical_wavenumber",
+    "periodized_energy",
+    "pulse_k2",
+    "pulse_slab_operator",
+    "pulse_slab_operator_appendix_d",
+    "residual_sheet_polarization",
+    "spectrum_from_samples",
+    "time_domain_pulse_slab",
+    "trapezoid_weights",
     "__version__",
 ]

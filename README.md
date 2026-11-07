@@ -57,9 +57,36 @@ Gates: static sets vs cubic, |det M| = exp(-int gamma), harmonic vs
 monodromy multiplier sets with a convergence ladder, direct-time vs
 multiplier growth, energy closure and no-modulation energy decay.
 
+`ptc_emulator.drude_slab` (since 0.4.0) is the static Drude slab at normal
+incidence: two independent derivations (stable admittance form and a
+scaled boundary linear solve), volumetric absorption, the resistive-sheet
+DC limit r(0) = -kappa/(2 + kappa) with kappa = d wp2/gamma, and the
+zero-thickness, semi-infinite and lossless limits.
+
+`ptc_emulator.drude_slab_mod` (since 0.5.0) is the periodically modulated
+slab pilot: harmonic balance with exact matrix-exponential propagation, a
+sponge-damped time-domain cross-check with reference subtraction, and the
+steady-state energy identity O - 1 = 2W (modulation work minus
+dissipation per period).
+
+`ptc_emulator.drude_slab_pulse` (since 0.8.0) handles a slab whose plasma
+frequency is modulated by a localized pulse. It provides:
+
+- a two-frequency scattering operator on a half-offset frequency grid,
+  with the stationary background on the diagonal (delta normalization),
+  the transient mixing weighted by dw/(2 pi), and a branch-free
+  matrix-exponential transfer;
+- a multilayer-formula route (eigen square root, admittance operator)
+  that must agree with that transfer;
+- an exact periodized energy identity;
+- an independent time-domain route with a trapezoidal slab interface and
+  an exact semi-discrete energy identity;
+- the low-frequency identity "reflected-field area = -1/2 residual sheet
+  polarization".
+
 Run the tests with:
 
-    PYTHONPATH=src python -m unittest discover -s tests -v
+    PYTHONPATH=src python -m pytest -q tests
 
 Outputs of the current engine remain diagnostic until the independent gates
 of the project handoff pass.

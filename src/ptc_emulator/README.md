@@ -12,6 +12,16 @@ when published parameters are incomplete.
   balance with differential-residual/tail screening, Jury-consistent
   stability verdicts, renormalised time-domain growth. No I/O, no import
   side effects.
+- `drude` — causal time-varying Drude response (memory state and kernel
+  quadrature).
+- `drude_maxwell` — the Drude medium coupled to Maxwell at fixed real k
+  (monodromy, harmonic truncation, energy identity).
+- `drude_slab` — static Drude slab scattering and its DC/thin/thick limits.
+- `drude_slab_mod` — periodically modulated slab (harmonic balance and a
+  time-domain cross-check).
+- `drude_slab_pulse` — pulse-modulated slab (two-frequency operator,
+  multilayer-formula route, exact energy identities, time-domain
+  cross-check, low-frequency channel).
 
 Every module that backs reported quantities must have its numerical gates
 encoded in `tests/`.
