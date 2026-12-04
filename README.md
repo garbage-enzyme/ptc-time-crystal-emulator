@@ -84,6 +84,23 @@ frequency is modulated by a localized pulse. It provides:
 - the low-frequency identity "reflected-field area = -1/2 residual sheet
   polarization".
 
+`ptc_emulator.drude_slab_pulse_eq30` (since 0.9.0) extends the
+pulse-modulated slab to a collision rate that also varies in time
+(gamma(t) >= gamma_min > 0). It provides:
+
+- the general two-frequency operator K2 = eps_inf Omega^2 +
+  i Omega W_p (Gamma - i Omega)^-1, formed by linear solves (the
+  memory propagator is strictly accretive, so it is invertible for
+  every truncation and no branch choice is needed);
+- an independent evaluation of the kernel columns by direct
+  time-domain ODE integration (no matrix algebra);
+- the periodized energy identity with the time-varying dissipation
+  rate gamma(t) wp2(t) |S|^2, and an independent time-domain route
+  with an exact semi-discrete energy identity.
+
+Setting delta_g = 0 reduces the operator to `drude_slab_pulse`
+exactly.
+
 Run the tests with:
 
     PYTHONPATH=src python -m pytest -q tests

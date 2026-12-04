@@ -22,6 +22,10 @@ when published parameters are incomplete.
 - `drude_slab_pulse` — pulse-modulated slab (two-frequency operator,
   multilayer-formula route, exact energy identities, time-domain
   cross-check, low-frequency channel).
+- `drude_slab_pulse_eq30` — pulse-modulated slab with a time-varying
+  collision rate (general two-frequency operator, kernel columns by
+  direct ODE integration, energy identities, time-domain
+  cross-check).
 
 Every module that backs reported quantities must have its numerical gates
 encoded in `tests/`.

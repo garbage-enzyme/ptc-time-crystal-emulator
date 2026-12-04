@@ -68,6 +68,17 @@ from .drude_slab_pulse import (
     time_domain_pulse_slab,
     trapezoid_weights,
 )
+from .drude_slab_pulse_eq30 import (
+    EQ30_NOTE,
+    direct_kernel_columns_ode,
+    gamma_gaussian,
+    gamma_harmonics,
+    gamma_operator_matrix,
+    material_rates_general,
+    periodized_energy_general,
+    pulse_k2_general,
+    time_domain_pulse_slab_general,
+)
 from .drude_maxwell import (
     augmented_rhs,
     direct_time_growth,
@@ -82,7 +93,7 @@ from .drude_maxwell import (
     static_matrix,
 )
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 __all__ = [
     "MODULATION_FORM",
@@ -147,5 +158,14 @@ __all__ = [
     "spectrum_from_samples",
     "time_domain_pulse_slab",
     "trapezoid_weights",
+    "EQ30_NOTE",
+    "direct_kernel_columns_ode",
+    "gamma_gaussian",
+    "gamma_harmonics",
+    "gamma_operator_matrix",
+    "material_rates_general",
+    "periodized_energy_general",
+    "pulse_k2_general",
+    "time_domain_pulse_slab_general",
     "__version__",
 ]
