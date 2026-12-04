@@ -26,6 +26,10 @@ when published parameters are incomplete.
   collision rate (general two-frequency operator, kernel columns by
   direct ODE integration, energy identities, time-domain
   cross-check).
+- `drude_slab_pulse_eq31` — first-order (adiabatic) pulse-modulated slab
+  at constant gamma: the two-frequency operator only, kept as a
+  comparison control against the general operator (not a physical
+  model).
 
 Every module that backs reported quantities must have its numerical gates
 encoded in `tests/`.

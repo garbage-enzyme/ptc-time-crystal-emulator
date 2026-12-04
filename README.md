@@ -101,9 +101,30 @@ pulse-modulated slab to a collision rate that also varies in time
 Setting delta_g = 0 reduces the operator to `drude_slab_pulse`
 exactly.
 
+`ptc_emulator.drude_slab_pulse_eq31` provides the first-order (adiabatic)
+two-frequency operator of the same slab at constant gamma,
+K2 = eps_inf Omega^2 - Omega^2 W_p diag(1 / (w' (w' + i gamma))), as a
+comparison control against the general operator. It is not a physical
+model: its polarization carries an unphysical power term, so no energy
+identity applies to it. For the validated case (modulation amplitude 0.4,
+gamma = 0.1, one Gaussian incident pulse, tau_m the modulation width) it
+reproduces the carrier-band spectra of the general operator within 0.8 %
+of the peak amplitude for gamma tau_m >= 1, and its departure decays
+roughly as tau_m^{-1.9} between tau_m = 40 and 10; for faster modulation
+the departure grows to 8 % or less, reflected power is overestimated by up
+to 18 %, and the boundary system becomes ill-conditioned. These numbers,
+and the exponent interval [1.5, 2.5] used by the tests, are empirical:
+they come from that one frozen case and its grid, not from the paper,
+which states no exponent. The input-frequency pole 1/[w'(w' + i gamma)] is
+excluded by the half-offset grid; no dw -> 0 extrapolation is meaningful.
+
 Run the tests with:
 
     PYTHONPATH=src python -m pytest -q tests
+
+The dedicated tier of the Eq.(31) tests (three slower cases) is opt-in:
+
+    PTC_EMULATOR_DEDICATED=1 PYTHONPATH=src python -m pytest -q tests
 
 Outputs of the current engine remain diagnostic until the independent gates
 of the project handoff pass.

@@ -79,6 +79,10 @@ from .drude_slab_pulse_eq30 import (
     pulse_k2_general,
     time_domain_pulse_slab_general,
 )
+from .drude_slab_pulse_eq31 import (
+    EQ31_NOTE,
+    pulse_k2_first_order,
+)
 from .drude_maxwell import (
     augmented_rhs,
     direct_time_growth,
@@ -167,5 +171,7 @@ __all__ = [
     "periodized_energy_general",
     "pulse_k2_general",
     "time_domain_pulse_slab_general",
+    "EQ31_NOTE",
+    "pulse_k2_first_order",
     "__version__",
 ]
